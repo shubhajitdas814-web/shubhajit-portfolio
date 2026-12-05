@@ -1,0 +1,186 @@
+{
+  "navigation": [
+    { "label": "Home", "href": "#home", "id": "home" },
+    { "label": "About", "href": "#about", "id": "about" },
+    { "label": "Education", "href": "#education", "id": "education" },
+    { "label": "Skills", "href": "#skills", "id": "skills" },
+    { "label": "Projects", "href": "#projects", "id": "projects" },
+    { "label": "Contact", "href": "#contact", "id": "contact" }
+  ],
+  "footerNavigation": [
+    { "label": "Home", "href": "#home", "id": "home" },
+    { "label": "About", "href": "#about", "id": "about" },
+    { "label": "Skills", "href": "#skills", "id": "skills" },
+    { "label": "Projects", "href": "#projects", "id": "projects" },
+    { "label": "Contact", "href": "#contact", "id": "contact" }
+  ],
+  "profile": {
+    "fullName": "Shubhajit Das",
+    "logoText": "SHUBHAJIT DAS",
+    "title": "B.Tech Student | Aspiring Developer & Creative Tech Enthusiast",
+    "course": "Bachelor of Technology (B.Tech)",
+    "currentYear": "2nd Year",
+    "university": "Brainware University",
+    "expectedGraduation": "2029",
+    "location": "Kolkata, West Bengal, India",
+    "tagline": "Learning. Building. Creating.",
+    "heroGreeting": "Hi, I'm Shubhajit Das",
+    "heroIntro": "I'm a second-year B.Tech student at Brainware University, passionate about programming, technology, creativity, and exploring the possibilities of Artificial Intelligence. I enjoy learning new technologies and turning ideas into practical projects.",
+    "avatarPath": "/images/developer-avatar.jpg",
+    "avatarAlt": "3D illustrated developer avatar representing Shubhajit Das working on a laptop with subtle purple lighting",
+    "aboutHeading": "About Me",
+    "aboutParagraphs": [
+      "I'm Shubhajit Das, a second-year B.Tech student at Brainware University. I'm passionate about technology, programming, creativity, and exploring how Artificial Intelligence can transform the digital world.",
+      "I'm currently developing my skills in programming, web development, and problem-solving while working on academic and personal projects.",
+      "I enjoy learning new technologies, experimenting with AI tools, collaborating with others, and turning creative ideas into practical projects.",
+      "My goal is to become a skilled developer and build innovative solutions through technology."
+    ],
+    "aboutHighlights": [
+      {
+        "label": "University",
+        "value": "Brainware University",
+        "icon": "graduation"
+      },
+      {
+        "label": "Academic Year",
+        "value": "2nd Year B.Tech",
+        "icon": "book"
+      },
+      {
+        "label": "Location",
+        "value": "Kolkata, West Bengal, India",
+        "icon": "map"
+      },
+      {
+        "label": "Current Focus",
+        "value": "Programming, Web Dev & Exploring AI",
+        "icon": "sparkles"
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education & Learning Journey",
+    "items": [
+      {
+        "id": "brainware-btech",
+        "institution": "Brainware University",
+        "degree": "Bachelor of Technology (B.Tech)",
+        "currentYear": "2nd Year",
+        "expectedGraduation": "2029",
+        "location": "Kolkata, West Bengal, India",
+        "status": "Currently Pursuing"
+      }
+    ]
+  },
+  "skills": {
+    "heading": "Skills & Technologies",
+    "subtitle": "Technologies I currently know, practice, and build with as I grow as a developer.",
+    "categories": [
+      {
+        "category": "Programming Languages",
+        "description": "Core languages for logic, problem-solving, and scripting.",
+        "items": [
+          {
+            "name": "C",
+            "iconKey": "c",
+            "note": "Core Programming"
+          },
+          {
+            "name": "Python",
+            "iconKey": "python",
+            "note": "Scripting & Problem Solving"
+          }
+        ]
+      },
+      {
+        "category": "Web Development",
+        "description": "Building structured, responsive user interfaces for the web.",
+        "items": [
+          {
+            "name": "HTML",
+            "iconKey": "html",
+            "note": "Semantic Structure"
+          },
+          {
+            "name": "CSS",
+            "iconKey": "css",
+            "note": "Layout & Styling"
+          }
+        ]
+      },
+      {
+        "category": "Database",
+        "description": "Organizing and querying structured relational data.",
+        "items": [
+          {
+            "name": "SQL",
+            "iconKey": "sql",
+            "note": "Queries & Relational Data"
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Featured Project",
+    "subtitle": "A collaborative project showcasing practical problem-solving and team development.",
+    "items": [
+      {
+        "id": "sku-generator",
+        "title": "SKU Generator",
+        "subtitle": "SKU Forge — Product SKU Generator",
+        "role": "Team Collaborator | Multiple Contributions",
+        "collaborationNote": "Collaborative team project hosted on Arup Kumar Midya's repository; joined as an invited collaborator with multiple contributions.",
+        "description": "A collaborative full-stack web application that converts raw, multi-line product descriptions into standardized inventory SKUs. Built with a Python Flask backend and a vanilla HTML/CSS/JavaScript frontend, it features customizable formatting rules, a 5-step string-processing breakdown, live stats, and MySQL/SQLite persistence.",
+        "techStack": [
+          "Python",
+          "Flask",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "MySQL",
+          "SQLite"
+        ],
+        "features": [
+          "Multi-line batch SKU generation via Flask POST /generate API with automatic browser fallback",
+          "Configurable formatting rules (letters per word, max segments, separators, case, optional prefix, and filler-word filtering)",
+          "Interactive 5-step pipeline inspector showing how each product description is normalized into a SKU",
+          "Dual database persistence using MySQL with automatic SQLite fallback"
+        ],
+        "githubUrl": "https://github.com/arupkumarmidya100-cpu/SKU-_Genarator-_Project",
+        "liveDemoUrl": null,
+        "previewSample": {
+          "rawInput": "Apple Macbook 16",
+          "generatedSku": "APP-MAC-16",
+          "steps": [
+            { "step": 1, "label": "input", "output": "Apple Macbook 16" },
+            { "step": 2, "label": ".strip() · re.sub()", "output": "Apple Macbook 16" },
+            { "step": 3, "label": ".lower() · skip_fillers", "output": "apple macbook 16" },
+            { "step": 4, "label": ".split() · w[:3] · t[:3]", "output": "app mac 16" },
+            { "step": 5, "label": ".join(\"-\") · .upper()", "output": "APP-MAC-16" }
+          ]
+        }
+      }
+    ]
+  },
+  "achievements": {
+    "heading": "Achievements & Certifications",
+    "emptyMessage": "More achievements and certifications coming soon.",
+    "items": []
+  },
+  "social": {
+    "github": "https://github.com/shubhajitdas814-web",
+    "linkedin": "https://www.linkedin.com/in/shubhajit-das-133b9a391/",
+    "email": "shubhajitdas814@gmail.com"
+  },
+  "contact": {
+    "heading": "Let's Connect",
+    "intro": "Have an idea, a project, or an opportunity to collaborate? Feel free to connect with me. I'm always interested in learning, sharing ideas, and exploring new opportunities.",
+    "formServiceConfigured": false,
+    "formEndpoint": "",
+    "setupNote": "Direct form submission requires connecting a form service (such as Formspree or EmailJS) or a backend endpoint in src/data/portfolio.json. Meanwhile, you can use the \"Open in Email App\" button below or email me directly."
+  },
+  "footer": {
+    "copyright": "© 2026 Shubhajit Das. All rights reserved."
+  }
+}
