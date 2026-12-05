@@ -22,12 +22,40 @@
     @apply bg-gradient-to-r from-purple-200 via-violet-300 to-purple-500 bg-clip-text text-transparent;
   }
 
+  .animate-gradient-flow {
+    background-size: 200% auto;
+    animation: gradient-flow 7s ease-in-out infinite;
+  }
+
   .btn-gradient {
     @apply bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:from-violet-500 hover:via-purple-500 hover:to-fuchsia-500;
   }
 
   .card-surface {
     @apply bg-[#131318]/90 border border-white/10 rounded-2xl backdrop-blur-sm;
+  }
+
+  .card-interactive {
+    @apply transition-all duration-300 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-950/25;
+  }
+}
+
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gradient-flow {
+    animation: none;
   }
 }
 

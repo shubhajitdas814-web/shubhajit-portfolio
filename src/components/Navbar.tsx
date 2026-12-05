@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NavItem } from '../types/portfolio';
+import { scrollToSection } from '../utils/scroll';
 
 interface NavbarProps {
   logoText: string;
@@ -48,9 +49,14 @@ export const Navbar: React.FC<NavbarProps> = ({ logoText, items }) => {
     return () => observer.disconnect();
   }, [items]);
 
-  const handleLinkClick = (id: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    e.preventDefault();
     setActiveId(id);
     setMobileOpen(false);
+    scrollToSection(id);
   };
 
   return (
@@ -67,10 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({ logoText, items }) => {
       >
         <a
           href="#home"
-          onClick={() => handleLinkClick('home')}
-          className="font-display font-bold tracking-wider text-sm sm:text-base text-white hover:text-purple-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-md px-1"
+          onClick={(e) => handleNavClick(e, 'home')}
+          className="font-display font-bold tracking-wider text-sm sm:text-base text-white hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-md px-1"
         >
-          <span className="heading-gradient">{logoText}</span>
+          <span className="heading-gradient animate-gradient-flow">{logoText}</span>
         </a>
 
         {/* Desktop navigation */}
@@ -81,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ logoText, items }) => {
               <li key={item.id}>
                 <a
                   href={item.href}
-                  onClick={() => handleLinkClick(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
                     isActive
                       ? 'text-white'
@@ -103,35 +109,76 @@ export const Navbar: React.FC<NavbarProps> = ({ logoText, items }) => {
         </ul>
 
         {/* Mobile menu button */}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           className="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          <AnimatePresence mode="wait" initial={false}>
+            {mobileOpen ? (
+              <motion.span
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="block"
+              >
+                <X className="w-5 h-5" />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="menu"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="block"
+              >
+                <Menu className="w-5 h-5" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer with staggered link transitions */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.24, ease: 'easeInOut' }}
             className="md:hidden overflow-hidden bg-[#101015]/95 backdrop-blur-lg border-b border-white/10"
           >
-            <ul className="px-5 py-4 space-y-1.5">
+            <motion.ul
+              initial="closed"
+              animate="open"
+              exit="closed"
+              variants={{
+                open: { transition: { staggerChildren: 0.04, delayChildren: 0.03 } },
+                closed: { transition: { staggerChildren: 0.02, staggerDirection: -1 } },
+              }}
+              className="px-5 py-4 space-y-1.5"
+            >
               {items.map((item) => {
                 const isActive = activeId === item.id;
                 return (
-                  <li key={item.id}>
+                  <motion.li
+                    key={item.id}
+                    variants={{
+                      open: { opacity: 1, x: 0 },
+                      closed: { opacity: 0, x: -12 },
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <a
                       href={item.href}
-                      onClick={() => handleLinkClick(item.id)}
+                      onClick={(e) => handleNavClick(e, item.id)}
                       className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-purple-500/15 text-purple-200 border border-purple-500/30'
@@ -140,10 +187,10 @@ export const Navbar: React.FC<NavbarProps> = ({ logoText, items }) => {
                     >
                       {item.label}
                     </a>
-                  </li>
+                  </motion.li>
                 );
               })}
-            </ul>
+            </motion.ul>
           </motion.div>
         )}
       </AnimatePresence>

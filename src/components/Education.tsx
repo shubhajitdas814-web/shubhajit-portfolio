@@ -10,13 +10,13 @@ interface EducationProps {
 
 export const Education: React.FC<EducationProps> = ({ heading, items }) => {
   return (
-    <section id="education" className="py-20 sm:py-24 border-t border-white/5">
+    <section id="education" className="scroll-mt-16 py-20 sm:py-24 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         >
           <div className="flex items-center gap-2.5 text-purple-300 text-sm font-medium mb-2">
             <GraduationCap className="w-4 h-4" aria-hidden="true" />
@@ -31,11 +31,12 @@ export const Education: React.FC<EducationProps> = ({ heading, items }) => {
           {items.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="relative card-surface p-6 sm:p-8 hover:border-purple-500/35 transition-colors duration-300"
+              whileHover={{ y: -3 }}
+              className="relative card-surface card-interactive p-6 sm:p-8"
             >
               {/* Timeline marker */}
               <span
@@ -53,7 +54,8 @@ export const Education: React.FC<EducationProps> = ({ heading, items }) => {
                   </p>
                 </div>
 
-                <span className="self-start inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-200 border border-purple-500/30">
+                <span className="self-start inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-200 border border-purple-500/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-300 animate-pulse" aria-hidden="true" />
                   {item.status}
                 </span>
               </div>

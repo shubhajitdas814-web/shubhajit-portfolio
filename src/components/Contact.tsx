@@ -128,13 +128,13 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 border-t border-white/5">
+    <section id="contact" className="scroll-mt-16 py-20 sm:py-24 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         >
           <div className="flex items-center gap-2.5 text-purple-300 text-sm font-medium mb-2">
             <Mail className="w-4 h-4" aria-hidden="true" />
@@ -158,9 +158,12 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
             className="lg:col-span-5 min-w-0 space-y-4"
           >
             {/* Email card */}
-            <div className="card-surface p-5 hover:border-purple-500/35 transition-colors">
+            <motion.div
+              whileHover={{ y: -2 }}
+              className="group card-surface card-interactive p-5"
+            >
               <div className="flex items-center gap-3.5">
-                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                   <Mail className="w-5 h-5 text-purple-300" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -172,19 +175,24 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
                   </p>
                 </div>
               </div>
-              <a
+              <motion.a
                 href={`mailto:${social.email}`}
-                className="btn-gradient mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                whileHover={{ y: -1, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-gradient mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-shadow hover:shadow-md hover:shadow-purple-900/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>Email Me</span>
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
             {/* GitHub card */}
-            <div className="card-surface p-5 hover:border-purple-500/35 transition-colors">
+            <motion.div
+              whileHover={{ y: -2 }}
+              className="group card-surface card-interactive p-5"
+            >
               <div className="flex items-center gap-3.5">
-                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                   <Github className="w-5 h-5 text-purple-300" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -196,22 +204,27 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
                   </p>
                 </div>
               </div>
-              <a
+              <motion.a
                 href={social.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ y: -1, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-[#171720] border border-white/15 hover:border-purple-400/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
                 <Github className="w-4 h-4 text-purple-300" aria-hidden="true" />
                 <span>GitHub Profile</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
             {/* LinkedIn card */}
-            <div className="card-surface p-5 hover:border-purple-500/35 transition-colors">
+            <motion.div
+              whileHover={{ y: -2 }}
+              className="group card-surface card-interactive p-5"
+            >
               <div className="flex items-center gap-3.5">
-                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                   <Linkedin className="w-5 h-5 text-purple-300" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -223,17 +236,19 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
                   </p>
                 </div>
               </div>
-              <a
+              <motion.a
                 href={social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ y: -1, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-[#171720] border border-white/15 hover:border-purple-400/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
                 <Linkedin className="w-4 h-4 text-purple-300" aria-hidden="true" />
                 <span>LinkedIn Profile</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
           </motion.div>
 
           {/* Right column: Validated contact form */}
@@ -242,7 +257,7 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.12 }}
-            className="lg:col-span-7 min-w-0 card-surface p-6 sm:p-8"
+            className="lg:col-span-7 min-w-0 card-surface card-interactive p-6 sm:p-8"
           >
             <h3 className="font-display text-xl font-semibold text-white">
               Send a Message
@@ -350,16 +365,18 @@ export const Contact: React.FC<ContactProps> = ({ contact, social }) => {
                 )}
               </div>
 
-              <button
+              <motion.button
                 type="submit"
                 disabled={submitState === 'submitting'}
-                className="btn-gradient inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white shadow-lg shadow-purple-950/30 transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                whileHover={submitState === 'submitting' ? undefined : { y: -2, scale: 1.02 }}
+                whileTap={submitState === 'submitting' ? undefined : { scale: 0.98 }}
+                className="btn-gradient inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white shadow-lg shadow-purple-950/30 hover:shadow-purple-700/40 transition-shadow duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
                 <span>
                   {submitState === 'submitting' ? 'Sending...' : 'Send Message'}
                 </span>
-              </button>
+              </motion.button>
 
               {submitState === 'not-configured' && (
                 <div

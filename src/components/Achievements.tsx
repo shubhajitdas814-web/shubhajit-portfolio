@@ -15,13 +15,13 @@ export const Achievements: React.FC<AchievementsProps> = ({
   items,
 }) => {
   return (
-    <section id="achievements" className="py-20 sm:py-24 border-t border-white/5">
+    <section id="achievements" className="scroll-mt-16 py-20 sm:py-24 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         >
           <div className="flex items-center gap-2.5 text-purple-300 text-sm font-medium mb-2">
             <Award className="w-4 h-4" aria-hidden="true" />
@@ -34,25 +34,35 @@ export const Achievements: React.FC<AchievementsProps> = ({
 
         {items.length === 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="mt-10 card-surface p-8 sm:p-10 text-center"
+            whileHover={{ y: -2 }}
+            className="mt-10 card-surface card-interactive p-8 sm:p-10 text-center"
           >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center mb-4">
+            <motion.div
+              whileHover={{ rotate: 10, scale: 1.08 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 16 }}
+              className="w-12 h-12 mx-auto rounded-2xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center mb-4"
+            >
               <Award className="w-6 h-6 text-purple-300" aria-hidden="true" />
-            </div>
+            </motion.div>
             <p className="text-zinc-300 text-base sm:text-lg font-medium">
               {emptyMessage}
             </p>
           </motion.div>
         ) : (
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {items.map((item) => (
-              <div
+            {items.map((item, idx) => (
+              <motion.div
                 key={item.id}
-                className="card-surface p-6 hover:border-purple-500/35 transition-colors"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                whileHover={{ y: -3 }}
+                className="card-surface card-interactive p-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -79,7 +89,7 @@ export const Achievements: React.FC<AchievementsProps> = ({
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

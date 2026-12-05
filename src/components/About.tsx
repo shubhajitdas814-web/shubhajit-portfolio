@@ -23,13 +23,13 @@ const getHighlightIcon = (icon: string) => {
 
 export const About: React.FC<AboutProps> = ({ profile }) => {
   return (
-    <section id="about" className="py-20 sm:py-24 border-t border-white/5">
+    <section id="about" className="scroll-mt-16 py-20 sm:py-24 border-t border-white/5">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         >
           <div className="flex items-center gap-2.5 text-purple-300 text-sm font-medium mb-2">
             <User className="w-4 h-4" aria-hidden="true" />
@@ -43,11 +43,12 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left column: Introduction card */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="lg:col-span-7 min-w-0 card-surface p-6 sm:p-8 hover:border-purple-500/30 transition-colors duration-300"
+            whileHover={{ y: -2 }}
+            className="lg:col-span-7 min-w-0 card-surface card-interactive p-6 sm:p-8"
           >
             <div className="space-y-4 text-zinc-300 text-base sm:text-[17px] leading-relaxed">
               {profile.aboutParagraphs.map((paragraph, index) => (
@@ -58,18 +59,23 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
 
           {/* Right column: Clean student snapshot cards */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.12 }}
             className="lg:col-span-5 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
           >
-            {profile.aboutHighlights.map((item) => (
-              <div
+            {profile.aboutHighlights.map((item, idx) => (
+              <motion.div
                 key={item.label}
-                className="card-surface p-5 flex items-start gap-4 hover:border-purple-500/35 hover:bg-[#17171F] transition-all duration-200"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: 0.08 + idx * 0.06 }}
+                whileHover={{ y: -3, scale: 1.01 }}
+                className="group card-surface card-interactive p-5 flex items-start gap-4 hover:bg-[#17171F]"
               >
-                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 shrink-0">
+                <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3">
                   {getHighlightIcon(item.icon)}
                 </div>
                 <div>
@@ -80,7 +86,7 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
                     {item.value}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
